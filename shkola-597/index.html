@@ -4677,12 +4677,12 @@ async function start(){
 
   // квартал: в осях модели, дома вырастают из земли
   var town = new THREE.Group(), grown = []; let grow = 0, growTo = 0; const Q = MAP.R;
-  { const [ox, oy, a] = MAP.place, FROM = [-.42, 0, -.72], w = new THREE.Vector2(-ox, -oy).rotateAround(new THREE.Vector2(), -a); town.rotation.z = -a; town.position.set(w.x, w.y, -.36); town.visible = false; lo.z.add(town);
+  { const [ox, oy, a] = MAP.place, FROM = (P.view || {})[1] && P.view[1].dir ? T3(P.view[1].dir) : [-.73, .95, -.40], w = new THREE.Vector2(-ox, -oy).rotateAround(new THREE.Vector2(), -a); town.rotation.z = -a; town.position.set(w.x, w.y, -.36); town.visible = false; lo.z.add(town);
     const cv = document.createElement('canvas'), N = cv.width = cv.height = touch ? 2048 : 3072, g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, N, N); g.setTransform(N/2/Q, 0, 0, -N/2/Q, N/2, N/2); g.lineJoin = g.lineCap = 'round';
     const path = r => { g.beginPath(); for (let i = 0; i < r.length; i += 2) g.lineTo(r[i], r[i+1]); };
     g.fillStyle = '#e4ebdc'; for (const r of MAP.green) { path(r); g.fill(); } g.strokeStyle = '#d9dcdf'; for (const [w, r] of [...MAP.roads].sort((a, b) => a[0] - b[0])) { g.lineWidth = w; path(r); g.stroke(); }
     await document.fonts.load('600 13px "Golos Text"', 'улица').catch(() => {}); g.fillStyle = '#3f454b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 13px "Golos Text",Arial,sans-serif';
-    for (const [n, x, y, k] of MAP.labels) { const q = Math.cos(k)*FROM[2] + Math.sin(k)*FROM[0] < 0 ? k + Math.PI : k; g.save(); g.translate(x, y); g.rotate(q); g.scale(1, -1); g.lineWidth = 4; g.strokeStyle = '#fff'; g.strokeText(n, 0, 0); g.fillText(n, 0, 0); g.restore(); }
+    for (const [n, x, y, k] of MAP.labels) { const q = Math.cos(k - a)*FROM[2] + Math.sin(k - a)*FROM[0] < 0 ? k + Math.PI : k; g.save(); g.translate(x, y); g.rotate(q); g.scale(1, -1); g.lineWidth = 4; g.strokeStyle = '#fff'; g.strokeText(n, 0, 0); g.fillText(n, 0, 0); g.restore(); }
     const fade = g.createRadialGradient(0, 0, Q*.62, 0, 0, Q*.98); fade.addColorStop(0, '#000'); fade.addColorStop(1, 'transparent'); g.globalCompositeOperation = 'destination-in'; g.fillStyle = fade; g.fillRect(-Q, -Q, 2*Q, 2*Q);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const ground = town.ground = new THREE.Mesh(new THREE.CircleGeometry(Q, 96), std({ map:t, roughness:1, flatShading:false, transparent:true })); ground.receiveShadow = true; town.add(ground);
     const grey = std({ color:0xe3e5e8, roughness:.95 }), edge = new THREE.LineBasicMaterial({ color:0xb4b9be });
