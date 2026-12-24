@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-модели зданий для АГР</title>
+<meta name="description" content="Интерактивные 3D-модели зданий для согласования архитектурного облика: НПМ, ВПМ и нормы числа треугольников.">
+<meta property="og:title" content="3D-модели зданий для АГР">
+<meta property="og:image" content="https://berning47-hub.github.io/AGR/neva/cover.jpg">
+<style>
+@font-face{font-family:"Golos Text";src:url(fonts/cyr.woff2) format("woff2");font-weight:400 700;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";src:url(fonts/lat.woff2) format("woff2");font-weight:400 700}
+:root{color-scheme:light;--ink:#16181b;--mute:#5b6167;--line:#e2e4e6;--acc:#1746d1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Golos Text",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main{padding:0 48px}
+header{padding-top:44px;padding-bottom:40px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,3.6vw,54px);line-height:1.04;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+header p{margin-top:14px;max-width:62ch}
+p,span{color:var(--mute)}
+a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 56px;align-items:center;padding:40px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+img{display:block;width:100%;height:auto}
+h2{font-size:clamp(28px,2.7vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
+h2+p{margin-top:12px;max-width:42ch}
+.facts{display:flex;flex-wrap:wrap;gap:20px 32px;margin:28px 0}
+.facts b{display:block;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.go{color:var(--acc);font-weight:600}
+a:hover .go{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){header,main{padding-left:20px;padding-right:20px}header{padding-top:28px;padding-bottom:28px}a{grid-template-columns:minmax(0,1fr);padding:28px 0}}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;padding-bottom:48px}header{padding-top:32px;padding-bottom:24px}header p{max-width:none}
+a{display:block;padding:0;border:0}h2{font-size:22px;margin-top:10px}h2+p{margin-top:2px}.n{margin-top:6px;font-size:14px;color:var(--ink)}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){main{grid-template-columns:minmax(0,1fr)}}
+footer{padding:0 48px 32px;font-size:14px;color:var(--mute)}footer a{display:inline;color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:900px){footer{padding-left:20px;padding-right:20px}}</style>
+</head>
+<body>
+<header><h1>3D-модели зданий для АГР</h1><p>АГР это согласование архитектурного облика зданий в Москве. Каждую модель можно повернуть и сравнить НПМ и ВПМ, низкополигональную и высокополигональную.</p></header>
+<main id="works"></main>
+<footer>Учебная работа по открытым источникам. Не официальная документация АГР, с авторами проекта не связана. По просьбе правообладателя модель будет снята: <a href="mailto:berning47.3d@gmail.com">berning47.3d@gmail.com</a>.<br>Смотреть можно, брать модели нельзя. <a href="https://github.com/berning47-hub/AGR/blob/main/LICENSE.md">Условия использования</a></footer>
+<script src="works.js"></script>
+<script>
+document.getElementById('works').innerHTML=WORKS.map(w=>`<a href="${w.dir}/"><img src="${w.dir}/cover.jpg" alt=""><h2>${w.name}</h2><p>${w.kind}</p><p class="n">ВПМ ${w.facts[0][0]} тр., НПМ ${w.facts[1][0]} тр.</p></a>`).join('');
+</script>
+</body>
+</html>
